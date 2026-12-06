@@ -20,7 +20,7 @@ export type NowItem = {
 };
 
 export const NOW = {
-  updated: "2026-11-02",
+  updated: "2026-12-07",
   intro:
     "What I'm focused on at this point in my life. My day job is software engineering at an early-stage startup; this is everything around it.",
   items: [
@@ -38,9 +38,10 @@ export const NOW = {
     },
     {
       label: "Reading",
-      title: "A digest that reads the internet for me",
+      title: "A newspaper with one reader",
       body:
-        "agent-wire is my personal digest of the best writing on building with AI agents. Every six hours it checks the blogs and people I follow, scores each post against what I care about, and keeps about ten, with the best of the discussion underneath. I started it this week.",
+        "The Agent Wire is my personal digest of the best writing on building with AI agents, and now it has a home of its own. It reads the people I follow on X, scores each post against what I care about, and prints the best as a broadsheet, with the most useful replies under each story. Claude does the editing.",
+      link: { href: "https://paper.served.fyi/ai", label: "paper.served.fyi/ai" },
     },
     {
       label: "Away from the keyboard",
