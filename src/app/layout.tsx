@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import { createAvatar } from "@dicebear/core";
 import { adventurerNeutral } from "@dicebear/collection";
 import { HOME_OG_IMAGE_URL, SITE } from "@/lib/constants";
@@ -10,7 +10,7 @@ import Footer from "@/components/footer";
 
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const grotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-grotesk" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
 
 const createFavIcon = (size: number) => ({
@@ -40,8 +40,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#161618" },
+    { media: "(prefers-color-scheme: light)", color: "#fff8e7" },
+    { media: "(prefers-color-scheme: dark)", color: "#161616" },
   ],
 };
 
@@ -51,7 +51,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={cn(inter.variable, mono.variable)}
+      className={cn(grotesk.variable, mono.variable)}
       suppressHydrationWarning
     >
       <head>
@@ -60,7 +60,7 @@ export default function RootLayout({
       <body className="flex min-h-svh flex-col font-sans">
         <a
           href="#content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-fg focus:px-4 focus:py-2 focus:text-bg"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:border-2 focus:border-ink focus:bg-pop focus:px-4 focus:py-2 focus:font-bold focus:text-[#111] focus:shadow-nb"
         >
           Skip to content
         </a>

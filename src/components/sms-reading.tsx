@@ -29,14 +29,14 @@ export function SmsReading() {
 
   return (
     <figure>
-      <p className="max-w-[30rem] rounded-[22px] bg-surface px-5 py-4 text-[17px] leading-[1.65] text-fg">
+      <p className="nb-box max-w-[30rem] px-5 py-4 text-[17px] leading-[1.65] text-fg">
         {PARTS.map((p, i) => (
           <span
             key={i}
             className={cn(
               "rounded transition-colors duration-200",
-              p.field && "text-fg",
-              p.field && active === p.field && "bg-tint/25"
+              p.field && "font-bold text-fg",
+              p.field && active === p.field && "bg-pop text-[#111]"
             )}
           >
             {p.text}
@@ -58,7 +58,7 @@ export function SmsReading() {
             return (
               <tr
                 key={f.name}
-                className="border-t border-line/[0.07]"
+                className="border-t-2 border-ink"
                 onMouseEnter={() => setActive(f.name)}
                 onMouseLeave={() => setActive(null)}
               >

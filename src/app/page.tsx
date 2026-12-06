@@ -37,18 +37,21 @@ export default function Home() {
             alt="Abdus Azad"
             width={88}
             height={88}
-            className="size-[88px] rounded-full object-cover ring-1 ring-line/10 animate-in fade-in zoom-in-95 duration-700"
+            className="size-[96px] -rotate-3 rounded-lg border-2 border-ink bg-pop object-cover shadow-nb animate-in fade-in zoom-in-95 duration-700"
           />
 
-          <h1 className="display mt-8 text-[40px] leading-[1.1] animate-in fade-in slide-in-from-bottom-1 fill-mode-both delay-100 duration-700 sm:text-[52px]">
-            Hi, I&apos;m Abdus.
+          <h1 className="display mt-9 text-[48px] leading-[1.02] animate-in fade-in slide-in-from-bottom-1 fill-mode-both delay-100 duration-700 sm:text-[64px]">
+            Hi, I&apos;m{" "}
+            <span className="inline-block rotate-[-1.5deg] rounded-md border-2 border-ink bg-pop px-2 text-[#111] shadow-nb">
+              Abdus.
+            </span>
           </h1>
 
-          <div className="mt-6 animate-in fade-in fill-mode-both delay-150 duration-700">
+          <div className="mt-9 animate-in fade-in fill-mode-both delay-150 duration-700">
             <NowCard />
           </div>
 
-          <div className="mt-6 space-y-5 text-[18px] leading-[1.7] text-fg-2 animate-in fade-in fill-mode-both delay-200 duration-700 sm:text-[19px]">
+          <div className="mt-9 space-y-5 text-[18px] font-medium leading-[1.7] text-fg-2 animate-in fade-in fill-mode-both delay-200 duration-700 sm:text-[19px]">
             <p>
               I&apos;m a software engineer at{" "}
               <Link href="https://neosapien.ai" className="link" {...external}>
@@ -72,11 +75,11 @@ export default function Home() {
                 alt="Me on a rocky beach at sunset, photographing the sky as waves break on the rocks"
                 width={1800}
                 height={1125}
-                className="aspect-[16/10] w-full rounded-2xl object-cover ring-1 ring-line/10"
+                className="aspect-[16/10] w-full rounded-lg border-2 border-ink object-cover shadow-nb"
               />
-              <figcaption className="mt-3 text-[13px] text-fg-3">
+              <figcaption className="mt-4 font-mono text-[12px] text-fg-3">
                 Sunset on the coast, on a ride in September.{" "}
-                <Link href="/now" className="text-fg-2 transition-colors hover:text-tint">
+                <Link href="/now" className="link">
                   More from the ride →
                 </Link>
               </figcaption>
@@ -123,17 +126,17 @@ export default function Home() {
 
           <Reveal as="section">
             <SectionLabel href="/testimonials" link="More">What people say</SectionLabel>
-            <div className="divide-y divide-line/[0.07]">
-              {quotes.map((t) => (
-                <figure key={t.author.name} className="py-6">
+            <div className="space-y-5">
+              {quotes.map((t, i) => (
+                <figure key={t.author.name} className={i % 2 ? "on-pop nb-frame bg-pop-blue p-5 sm:p-6" : "on-pop nb-frame bg-pop-pink p-5 sm:p-6"}>
                   <blockquote
-                    className="text-[18px] font-light leading-[1.6] text-fg-2 [&_strong]:font-normal [&_strong]:text-fg"
+                    className="text-[18px] font-medium leading-[1.55] text-fg-2 [&_strong]:font-bold [&_strong]:text-fg"
                     dangerouslySetInnerHTML={{ __html: `“${t.summary}”` }}
                   />
                   <figcaption className="mt-4 flex items-center gap-3 text-[14px] leading-tight">
                     <Avatar name={t.author.name} src={t.author.avatar} className="size-8 text-[32px]" />
                     <span>
-                      <span className="block text-fg">{t.author.name}</span>
+                      <span className="block font-bold text-fg">{t.author.name}</span>
                       <span className="block text-fg-3">{authorLine(t.author)}</span>
                     </span>
                   </figcaption>

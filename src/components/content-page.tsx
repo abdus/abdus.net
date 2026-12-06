@@ -37,15 +37,15 @@ export function ContentPage({ post, content }: Props) {
 
       {next && next.slug !== post.slug && (
         <Container className="mt-28">
-          <div className="border-t border-line/10 pt-10">
-          <p className="eyebrow">Read next</p>
           <Link
             href={hrefFor(next)}
-            className="display mt-2 block text-balance text-[28px] leading-[1.2] transition-colors hover:text-tint sm:text-[32px]"
+            className="on-pop nb-frame nb-press block bg-pop-pink p-6 sm:p-8"
           >
-            {next.title}
+            <span className="font-mono text-[12px] font-bold uppercase tracking-[0.08em]">Read next →</span>
+            <span className="display mt-3 block text-balance text-[28px] leading-[1.1] sm:text-[34px]">
+              {next.title}
+            </span>
           </Link>
-          </div>
         </Container>
       )}
     </main>

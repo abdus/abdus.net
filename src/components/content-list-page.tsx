@@ -23,11 +23,11 @@ export function ContentListPage({ posts, tags, activeTag, eyebrow, title, lede }
 
         {tags.length > 0 && (
           <nav aria-label="Topics" className="mt-24">
-            <h2 className="mb-4 text-[17px] font-medium text-fg">Topics</h2>
-            <ul className="flex flex-wrap gap-x-5 gap-y-2 text-[15px]">
+            <h2 className="display mb-5 text-[28px] leading-none">Topics</h2>
+            <ul className="flex flex-wrap gap-2.5 text-[14px]">
               {activeTag && (
                 <li>
-                  <Link href="/posts" className="text-tint">
+                  <Link href="/posts" className="nb-press inline-flex min-h-9 items-center rounded-md border-2 border-ink bg-pop-pink px-2.5 font-bold text-[#111] shadow-nb-sm">
                     All writing
                   </Link>
                 </li>
@@ -38,12 +38,12 @@ export function ContentListPage({ posts, tags, activeTag, eyebrow, title, lede }
                     href={`/tags/${encodeURIComponent(tag)}`}
                     aria-current={tag === activeTag ? "page" : undefined}
                     className={cn(
-                      "transition-colors",
-                      tag === activeTag ? "text-fg" : "text-fg-2 hover:text-fg"
+                      "nb-press inline-flex min-h-9 items-center rounded-md border-2 border-ink px-2.5 font-bold shadow-nb-sm",
+                      tag === activeTag ? "bg-pop text-[#111]" : "bg-surface text-fg hover:bg-pop-blue hover:text-[#111]"
                     )}
                   >
                     {tag}
-                    <sup className="ml-0.5 text-[10px] tabular-nums text-fg-3">{count}</sup>
+                    <sup className="ml-1 font-mono text-[10px] tabular-nums opacity-70">{count}</sup>
                   </Link>
                 </li>
               ))}

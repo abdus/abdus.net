@@ -21,15 +21,15 @@ export function authorLine(author: Author) {
 
 export function Testimonial({ recommendation, summary, author }: TestimonialProps) {
   return (
-    <figure className="border-b border-line/[0.07] py-12 first:pt-0">
+    <figure className="nb-box p-6 sm:p-8">
       <blockquote
-        className="text-[20px] font-light leading-[1.5] text-fg-2 sm:text-[22px] [&_strong]:font-normal [&_strong]:text-fg"
+        className="text-[19px] font-medium leading-[1.5] text-fg-2 sm:text-[21px] [&_strong]:bg-pop/60 [&_strong]:font-bold [&_strong]:text-fg dark:[&_strong]:bg-pop/25"
         dangerouslySetInnerHTML={{ __html: `“${summary}”` }}
       />
       <figcaption className="mt-6 flex items-center gap-3">
         <Avatar name={author.name} src={author.avatar} className="size-10 text-[40px]" />
         <span className="text-[14px] leading-tight">
-          <span className="block text-fg">{author.name}</span>
+          <span className="block font-bold text-fg">{author.name}</span>
           <span className="block text-fg-3">
             {authorLine(author)} · {author.country}
           </span>
@@ -37,7 +37,7 @@ export function Testimonial({ recommendation, summary, author }: TestimonialProp
       </figcaption>
 
       <details className="group mt-5">
-        <summary className="w-fit cursor-pointer list-none text-[14px] text-tint [&::-webkit-details-marker]:hidden">
+        <summary className="nb-btn w-fit cursor-pointer list-none bg-pop-blue py-1.5 text-[13px] [&::-webkit-details-marker]:hidden">
           <span className="group-open:hidden">Read in full</span>
           <span className="hidden group-open:inline">Close</span>
         </summary>

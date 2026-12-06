@@ -19,7 +19,7 @@ export function PostHeader({ title, date, minutes, kind }: Props) {
     <Container className="pb-12 pt-14 sm:pb-16 sm:pt-20">
       <header className="animate-in fade-in slide-in-from-bottom-1 duration-700">
         {meta.length > 0 && (
-          <p className="eyebrow mb-4 flex flex-wrap items-center gap-x-2">
+          <p className="eyebrow mb-5 flex flex-wrap items-center gap-x-2">
             {meta.map((m, i) => (
               <span key={i} className="flex items-center gap-x-2">
                 {i > 0 && <span aria-hidden>·</span>}
@@ -28,7 +28,7 @@ export function PostHeader({ title, date, minutes, kind }: Props) {
             ))}
           </p>
         )}
-        <h1 className="display text-balance text-[36px] leading-[1.1] sm:text-[48px]">{title}</h1>
+        <h1 className="display text-balance text-[38px] leading-[1.04] sm:text-[52px]">{title}</h1>
       </header>
     </Container>
   );

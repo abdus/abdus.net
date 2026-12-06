@@ -20,9 +20,9 @@ const LABEL: Record<ThemePreference, string> = {
 };
 
 /**
- * One plain line of text at the top of the column, and it scrolls away with the
- * page. No bar, no glass, no pill: where you are is simply the darker word.
- * On articles a hairline along the top edge shows reading progress.
+ * A boxed bar at the top of the column that scrolls away with the page.
+ * The name is a stamp; where you are is the yellow tab.
+ * On articles a thick bar along the top edge shows reading progress.
  */
 export function Nav() {
   const pathname = usePathname() || "/";
@@ -77,17 +77,17 @@ export function Nav() {
   return (
     <>
       <nav aria-label="Primary" className="mx-auto w-full max-w-[42rem] px-6 pt-4 sm:pt-6">
-        <div className="flex items-center justify-between text-[14px] sm:text-[15px]">
+        <div className="flex items-center justify-between gap-2 rounded-lg border-2 border-ink bg-surface p-1.5 text-[14px] font-bold shadow-nb sm:text-[15px]">
           <Link
             href="/"
             aria-label="Abdus, home"
             aria-current={pathname === "/" ? "page" : undefined}
-            className="flex min-h-11 items-center font-medium text-fg"
+            className="flex min-h-10 items-center rounded-md border-2 border-ink bg-fg px-2.5 font-display text-[16px] tracking-[-0.02em] text-bg transition-transform hover:-rotate-2 sm:px-3"
           >
             Abdus
           </Link>
 
-          <div className="flex items-center gap-3.5 sm:gap-7">
+          <div className="flex items-center gap-0.5 sm:gap-1.5">
             {links.map(({ href, label, match }) => {
               const active = match(pathname);
               return (
@@ -96,8 +96,10 @@ export function Nav() {
                   href={href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "flex min-h-11 items-center transition-colors",
-                    active ? "text-fg" : "text-fg-2 hover:text-fg"
+                    "flex min-h-10 items-center rounded-md border-2 px-2 transition-colors sm:px-3",
+                    active
+                      ? "border-ink bg-pop text-[#111] shadow-nb-sm"
+                      : "border-transparent text-fg hover:border-ink hover:bg-pop-pink hover:text-[#111]"
                   )}
                 >
                   {label}
@@ -109,7 +111,7 @@ export function Nav() {
               onClick={cycleTheme}
               aria-label={`${LABEL[theme]}. Change theme`}
               title={LABEL[theme]}
-              className="flex h-11 w-8 items-center justify-end text-fg-2 transition-colors hover:text-fg sm:w-6"
+              className="flex size-10 items-center justify-center rounded-md border-2 border-transparent text-fg transition-colors hover:border-ink hover:bg-pop-blue hover:text-[#111]"
             >
               <ThemeGlyph theme={theme} />
             </button>
@@ -118,8 +120,8 @@ export function Nav() {
       </nav>
 
       {isArticle && (
-        <div className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[2px]" aria-hidden>
-          <div ref={progress} className="h-full origin-left scale-x-0 bg-tint" />
+        <div className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[6px] border-b-2 border-ink bg-surface" aria-hidden>
+          <div ref={progress} className="h-full origin-left scale-x-0 bg-pop" />
         </div>
       )}
     </>
@@ -130,7 +132,7 @@ export function Nav() {
 function ThemeGlyph({ theme }: { theme: ThemePreference }) {
   return (
     <svg viewBox="0 0 20 20" className="size-[18px]" aria-hidden>
-      <circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" strokeWidth="1.4" />
+      <circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" strokeWidth="2" />
       <path
         d="M10 3a7 7 0 0 1 0 14Z"
         fill="currentColor"

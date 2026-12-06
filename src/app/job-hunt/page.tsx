@@ -93,7 +93,7 @@ export default function JobHunt() {
             positions that you think I would be a good fit for, please refer me.
           </p>
 
-          <div className="max-w-[80ch] rounded-3xl bg-surface p-6 md:p-8">
+          <div className="nb-box max-w-[80ch] p-6 md:p-8">
             {EMAIL_CONTENT.split("\n").map((line, i) => (
               <p key={i}>{line}</p>
             ))}
@@ -171,7 +171,7 @@ export default function JobHunt() {
           <object
             data="/resume.pdf"
             type="application/pdf"
-            className="aspect-[1/1.4] w-full rounded-2xl ring-1 ring-line/10"
+            className="aspect-[1/1.4] w-full rounded-2xl border-2 border-ink shadow-nb"
           >
             <p className="p-4 rounded-md bg-accent">
               This browser does not support PDFs. Please download the PDF to

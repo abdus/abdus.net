@@ -18,7 +18,7 @@ export function Avatar({ name, src, className }: Props) {
   return (
     <span
       className={cn(
-        "relative inline-grid shrink-0 place-items-center overflow-hidden rounded-full bg-surface text-fg-2 ring-1 ring-line/10",
+        "relative inline-grid shrink-0 place-items-center overflow-hidden rounded-full bg-surface text-fg-2 border-2 border-ink",
         className
       )}
       aria-hidden

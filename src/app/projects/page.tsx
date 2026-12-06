@@ -37,10 +37,10 @@ export default async function ProjectsPage() {
 
         {favourites.length > 0 && (
           <section aria-labelledby="favourites" className="mb-28">
-            <h2 id="favourites" className="mb-1 text-[17px] font-medium text-fg">
+            <h2 id="favourites" className="display mb-6 text-[30px] leading-none">
               A few favourites
             </h2>
-            <ul>
+            <ul className="space-y-6">
               {favourites.map((p) => (
                 <ProjectShowcase key={p.title} project={p} stars={stars} />
               ))}
@@ -48,11 +48,11 @@ export default async function ProjectsPage() {
           </section>
         )}
 
-        <h2 className="mb-8 text-[17px] font-medium text-fg">Everything else</h2>
+        <h2 className="display mb-8 text-[30px] leading-none">Everything else</h2>
         <div className="space-y-12">
           {projectsByYear().map(([year, items]) => (
             <section key={year} aria-label={String(year)}>
-              <h3 className="mb-1 text-[15px] font-medium tabular-nums text-fg-3">{year}</h3>
+              <h3 className="mb-3 font-mono text-[14px] font-bold tabular-nums text-fg-2">{year}</h3>
               <ProjectIndex projects={items} stars={stars} />
             </section>
           ))}
@@ -60,16 +60,16 @@ export default async function ProjectsPage() {
 
         {early.length > 0 && (
           <details className="group mt-20">
-            <summary className="flex cursor-pointer list-none items-baseline justify-between border-b border-line/10 pb-4 [&::-webkit-details-marker]:hidden">
-              <span className="text-[17px] font-medium text-fg">
-                Earlier projects <span className="font-normal text-fg-3">· {early.length}</span>
+            <summary className="flex cursor-pointer list-none items-baseline justify-between border-b-2 border-ink pb-4 [&::-webkit-details-marker]:hidden">
+              <span className="display text-[24px] leading-none">
+                Earlier projects <span className="font-mono text-[14px] font-bold text-fg-3">· {early.length}</span>
               </span>
-              <span className="text-[14px] text-fg-3 transition-colors group-hover:text-fg">
+              <span className="nb-btn bg-pop-blue py-1 text-[13px]">
                 <span className="group-open:hidden">Show</span>
                 <span className="hidden group-open:inline">Hide</span>
               </span>
             </summary>
-            <p className="mt-5 text-[15px] leading-relaxed text-fg-2">
+            <p className="mb-5 mt-5 text-[15px] leading-relaxed text-fg-2">
               Where it started: small things I built while learning HTML, CSS
               and JavaScript, mostly in 2018.
             </p>

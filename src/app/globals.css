@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 /*
- * One neutral ramp, one accent. Nothing else.
+ * Neo Brutalism. Flat paper, ink borders, hard offset shadows, loud pops of colour.
  * Raw RGB triplets so Tailwind can apply alpha (e.g. bg-fg/5).
  *
  * Theme: an inline script in <head> puts `.light` or `.dark` on <html>
@@ -11,109 +11,116 @@
  */
 @layer base {
   :root,
+  :root.light,
+  .on-pop {
+    --bg: 255 248 231;
+    --surface: 255 255 255;
+    --fg: 17 17 17;
+    --fg-2: 45 45 45;
+    --fg-3: 84 84 84;
+    --ink: 17 17 17;
+    --line: 17 17 17;
+    --tint: 29 78 216;
+    --glass: 255 255 255;
+  }
+
+  :root,
   :root.light {
     color-scheme: light;
-    --bg: 251 251 253;
-    --surface: 242 242 245;
-    --fg: 29 29 31;
-    --fg-2: 99 99 104;
-    --fg-3: 142 142 147;
-    --line: 0 0 0;
-    --tint: 0 102 204;
-    --glass: 255 255 255;
+    /* Pops: the same in both themes; text on them is always ink. */
+    --pop: 255 201 0;
+    --pop-pink: 255 144 232;
+    --pop-blue: 144 168 237;
+    --pop-green: 110 220 190;
+    --pop-orange: 255 140 90;
 
-    --background: 240 33% 99%;
-    --foreground: 240 3% 12%;
+    --background: 43 100% 95%;
+    --foreground: 0 0% 7%;
     --card: 0 0% 100%;
-    --card-foreground: 240 3% 12%;
+    --card-foreground: 0 0% 7%;
     --popover: 0 0% 100%;
-    --popover-foreground: 240 3% 12%;
-    --primary: 240 3% 12%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 240 11% 95%;
-    --secondary-foreground: 240 3% 12%;
-    --muted: 240 11% 95%;
-    --muted-foreground: 240 2% 40%;
-    --accent: 240 11% 95%;
-    --accent-foreground: 240 3% 12%;
-    --destructive: 0 84% 60%;
+    --popover-foreground: 0 0% 7%;
+    --primary: 0 0% 7%;
+    --primary-foreground: 43 100% 95%;
+    --secondary: 47 100% 50%;
+    --secondary-foreground: 0 0% 7%;
+    --muted: 43 60% 90%;
+    --muted-foreground: 0 0% 33%;
+    --accent: 47 100% 50%;
+    --accent-foreground: 0 0% 7%;
+    --destructive: 0 84% 55%;
     --destructive-foreground: 0 0% 98%;
-    --border: 240 6% 90%;
-    --input: 240 6% 90%;
-    --ring: 210 100% 40%;
-    --radius: 1rem;
+    --border: 0 0% 7%;
+    --input: 0 0% 7%;
+    --ring: 0 0% 7%;
+    --radius: 0.375rem;
   }
 
   @media (prefers-color-scheme: dark) {
     :root:not(.light) {
       color-scheme: dark;
-      --bg: 22 22 24;
-      --surface: 34 34 37;
-      --fg: 228 228 231;
-      --fg-2: 166 166 171;
-      --fg-3: 124 124 130;
-      --line: 255 255 255;
-      --tint: 41 151 255;
-      --glass: 40 40 43;
+      --bg: 22 22 22;
+      --surface: 36 36 36;
+      --fg: 248 244 234;
+      --fg-2: 214 210 200;
+      --fg-3: 170 166 158;
+      --ink: 232 226 212;
+      --line: 232 226 212;
+      --tint: 255 201 0;
+      --glass: 36 36 36;
 
-      --background: 240 4% 9%;
-      --foreground: 240 11% 96%;
-      --card: 240 4% 9%;
-      --card-foreground: 240 11% 96%;
-      --popover: 240 4% 9%;
-      --popover-foreground: 240 11% 96%;
-      --primary: 240 11% 96%;
-      --primary-foreground: 0 0% 0%;
-      --secondary: 240 3% 15%;
-      --secondary-foreground: 240 11% 96%;
-      --muted: 240 3% 15%;
-      --muted-foreground: 240 3% 64%;
-      --accent: 240 3% 15%;
-      --accent-foreground: 240 11% 96%;
-      --destructive: 0 63% 45%;
-      --destructive-foreground: 0 0% 98%;
-      --border: 240 3% 18%;
-      --input: 240 3% 18%;
-      --ring: 211 100% 58%;
+      --background: 0 0% 9%;
+      --foreground: 43 50% 94%;
+      --card: 0 0% 14%;
+      --card-foreground: 43 50% 94%;
+      --popover: 0 0% 14%;
+      --popover-foreground: 43 50% 94%;
+      --primary: 43 50% 94%;
+      --primary-foreground: 0 0% 7%;
+      --muted: 0 0% 16%;
+      --muted-foreground: 40 6% 64%;
+      --border: 42 30% 87%;
+      --input: 42 30% 87%;
+      --ring: 47 100% 50%;
     }
   }
 
   :root.dark {
     color-scheme: dark;
-    --bg: 22 22 24;
-    --surface: 34 34 37;
-    --fg: 228 228 231;
-    --fg-2: 166 166 171;
-    --fg-3: 124 124 130;
-    --line: 255 255 255;
-    --tint: 41 151 255;
-    --glass: 40 40 43;
+    --bg: 22 22 22;
+    --surface: 36 36 36;
+    --fg: 248 244 234;
+    --fg-2: 214 210 200;
+    --fg-3: 170 166 158;
+    --ink: 232 226 212;
+    --line: 232 226 212;
+    --tint: 255 201 0;
+    --glass: 36 36 36;
 
-    --background: 240 4% 9%;
-    --foreground: 240 11% 96%;
-    --card: 240 4% 9%;
-    --card-foreground: 240 11% 96%;
-    --popover: 240 4% 9%;
-    --popover-foreground: 240 11% 96%;
-    --primary: 240 11% 96%;
-    --primary-foreground: 0 0% 0%;
-    --secondary: 240 3% 15%;
-    --secondary-foreground: 240 11% 96%;
-    --muted: 240 3% 15%;
-    --muted-foreground: 240 3% 64%;
-    --accent: 240 3% 15%;
-    --accent-foreground: 240 11% 96%;
-    --destructive: 0 63% 45%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 240 3% 18%;
-    --input: 240 3% 18%;
-    --ring: 211 100% 58%;
+    --background: 0 0% 9%;
+    --foreground: 43 50% 94%;
+    --card: 0 0% 14%;
+    --card-foreground: 43 50% 94%;
+    --popover: 0 0% 14%;
+    --popover-foreground: 43 50% 94%;
+    --primary: 43 50% 94%;
+    --primary-foreground: 0 0% 7%;
+    --muted: 0 0% 16%;
+    --muted-foreground: 40 6% 64%;
+    --border: 42 30% 87%;
+    --input: 42 30% 87%;
+    --ring: 47 100% 50%;
+  }
+
+  /* Anything sitting on a pop colour reads in ink, whatever the theme. */
+  .on-pop {
+    color: rgb(var(--fg));
   }
 }
 
 @layer base {
   * {
-    @apply border-line/10;
+    @apply border-ink;
   }
 
   html {
@@ -124,16 +131,19 @@
 
   body {
     @apply bg-bg text-fg antialiased;
-    font-feature-settings: "cv11", "ss01";
-    transition: background-color 0.4s ease, color 0.4s ease;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    /* A faint dot grid, like graph paper. */
+    background-image: radial-gradient(rgb(var(--ink) / 0.09) 1px, transparent 1px);
+    background-size: 22px 22px;
   }
 
   ::selection {
-    @apply bg-tint/20;
+    background: rgb(var(--pop));
+    color: #111;
   }
 
   :focus-visible {
-    @apply rounded-md outline-none ring-2 ring-tint/60 ring-offset-2 ring-offset-bg;
+    @apply outline-none ring-[3px] ring-ink ring-offset-2 ring-offset-bg;
   }
 
   pre {
@@ -142,25 +152,55 @@
 }
 
 @layer components {
-  /* Thin display type, the one voice of the site. */
+  /* Heavy grotesk display type, the one voice of the site. */
   .display {
-    @apply font-display font-light tracking-[-0.025em] text-fg;
+    @apply font-display font-bold tracking-[-0.035em] text-fg;
   }
 
+  /* A small stamped label. */
   .eyebrow {
-    @apply text-[14px] text-fg-3;
+    @apply w-fit rounded-sm border-2 border-ink bg-pop px-2 py-0.5 font-mono text-[12px] font-bold uppercase tracking-[0.06em] text-[#111] shadow-nb-sm;
   }
 
   .link {
-    @apply text-tint underline decoration-tint/30 decoration-1 underline-offset-[5px] transition-colors hover:decoration-tint;
+    @apply font-semibold text-fg underline decoration-pop decoration-[3px] underline-offset-[4px] transition-colors hover:bg-pop hover:text-[#111] hover:decoration-[#111];
   }
 
-  /* Rows in a list dim when a sibling is hovered, so the eye lands on one thing. */
-  .focus-list:has(> :hover) > :not(:hover) {
-    @apply opacity-40;
+  /* The boxes everything lives in. */
+  .nb-box {
+    @apply rounded-lg border-2 border-ink bg-surface shadow-nb;
+  }
+  .nb-frame {
+    @apply rounded-lg border-2 border-ink shadow-nb;
+  }
+  /* Lift on hover, press on click. */
+  .nb-press {
+    @apply transition-[transform,box-shadow] duration-150 ease-out hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-nb-lg active:translate-x-1 active:translate-y-1 active:shadow-none motion-reduce:transform-none;
+  }
+  .nb-btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-md border-2 border-ink bg-pop px-4 py-2 font-bold text-[#111] shadow-nb;
+    @apply nb-press;
+  }
+  .nb-chip {
+    @apply inline-flex items-center rounded-sm border-2 border-ink px-2 py-0.5 text-[11px] font-bold uppercase tracking-[0.04em] text-[#111];
+  }
+
+  /* Lists are one stacked box; the row under the pointer lights up. */
+  .focus-list {
+    @apply overflow-hidden rounded-lg border-2 border-ink bg-surface shadow-nb;
+  }
+  .focus-list > * + * {
+    @apply border-t-2 border-ink;
   }
   .focus-list > * {
-    @apply transition-opacity duration-300;
+    @apply transition-colors duration-100;
+  }
+  .focus-list > :hover {
+    --fg: 17 17 17;
+    --fg-2: 45 45 45;
+    --fg-3: 70 70 70;
+    --tint: 17 17 17;
+    background: rgb(var(--pop));
   }
 
   /* Reveal-on-scroll. Only hides when JS is present to reveal it again. */
@@ -168,8 +208,8 @@
     opacity: 0;
     transform: translateY(14px);
     transition:
-      opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     transition-delay: var(--reveal-delay, 0ms);
   }
   :root.js [data-reveal][data-visible] {
@@ -178,9 +218,9 @@
   }
 }
 
-/* Code: one dark slab in both themes. */
+/* Code: one dark slab in both themes, boxed like everything else. */
 .prose pre {
-  @apply rounded-2xl bg-[#161618] text-[14px] leading-relaxed ring-1 ring-white/5;
+  @apply rounded-lg border-2 border-ink bg-[#161616] text-[14px] leading-relaxed shadow-nb;
 }
 .prose pre code.hljs,
 .prose pre code {
@@ -235,6 +275,9 @@
     margin-left: -24px;
     margin-right: -24px;
     border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+    box-shadow: none;
   }
   .post-body picture img { margin: 0; width: 100%; }
 }

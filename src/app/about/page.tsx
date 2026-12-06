@@ -47,8 +47,8 @@ const VALUES = [
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <Reveal as="section" className="mt-20 first:mt-0 sm:mt-24">
-      <h2 className="text-[24px] font-semibold tracking-[-0.025em] text-fg">{title}</h2>
-      <div className="mt-5 space-y-5 text-[18px] leading-[1.75] text-fg-2">{children}</div>
+      <h2 className="display text-[30px] leading-none">{title}</h2>
+      <div className="mt-6 space-y-5 text-[18px] font-medium leading-[1.75] text-fg-2">{children}</div>
     </Reveal>
   );
 }
@@ -121,13 +121,13 @@ export default function AboutPage() {
                 src={p.src}
                 alt={p.alt}
                 loading="lazy"
-                className="aspect-[4/5] w-full rounded-2xl object-cover ring-1 ring-line/10"
+                className="aspect-[4/5] w-full rounded-lg border-2 border-ink object-cover shadow-nb-sm"
               />
             ))}
           </div>
           <p className="!mt-4 text-[13px] text-fg-3">
             More on{" "}
-            <Link href="https://www.instagram.com/azabdus/" className="text-fg-2 hover:text-tint" {...external}>
+            <Link href="https://www.instagram.com/azabdus/" className="link" {...external}>
               Instagram
             </Link>
             .
@@ -136,21 +136,21 @@ export default function AboutPage() {
 
         {quote && (
           <Section title="What people say">
-            <figure>
+            <figure className="on-pop nb-frame bg-pop-pink p-5 sm:p-6">
               <blockquote
-                className="text-[20px] font-light leading-[1.6] text-fg-2 [&_strong]:font-normal [&_strong]:text-fg"
+                className="text-[19px] font-medium leading-[1.55] text-fg-2 [&_strong]:font-bold [&_strong]:text-fg"
                 dangerouslySetInnerHTML={{ __html: `“${quote.summary}”` }}
               />
               <figcaption className="mt-5 flex items-center gap-3 text-[14px] leading-tight">
                 <Avatar name={quote.author.name} src={quote.author.avatar} className="size-8 text-[32px]" />
                 <span>
-                  <span className="block text-fg">{quote.author.name}</span>
+                  <span className="block font-bold text-fg">{quote.author.name}</span>
                   <span className="block text-fg-3">{authorLine(quote.author)}</span>
                 </span>
               </figcaption>
             </figure>
             <p className="text-[15px]">
-              <Link href="/testimonials" className="text-fg-2 transition-colors hover:text-tint">
+              <Link href="/testimonials" className="link">
                 More from people I&apos;ve worked with →
               </Link>
             </p>

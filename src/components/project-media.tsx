@@ -5,9 +5,9 @@ import { Reveal } from "./reveal";
 function WindowDots() {
   return (
     <span className="flex gap-1.5" aria-hidden>
-      <span className="size-2.5 rounded-full bg-[#ff5f57]" />
-      <span className="size-2.5 rounded-full bg-[#febc2e]" />
-      <span className="size-2.5 rounded-full bg-[#28c840]" />
+      <span className="size-3 rounded-full border-2 border-ink bg-[#ff5f57]" />
+      <span className="size-3 rounded-full border-2 border-ink bg-[#febc2e]" />
+      <span className="size-3 rounded-full border-2 border-ink bg-[#28c840]" />
     </span>
   );
 }
@@ -15,11 +15,11 @@ function WindowDots() {
 export function ProjectMedia({ media }: { media: Media }) {
   if (media.kind === "image") {
     return (
-      <figure className="overflow-hidden rounded-2xl bg-surface shadow-[0_0_0_0.5px_rgb(var(--line)/0.12),0_12px_40px_-16px_rgb(0_0_0/0.25)]">
-        <div className="flex items-center gap-3 border-b border-line/[0.07] px-4 py-2.5">
+      <figure className="nb-box overflow-hidden">
+        <div className="flex items-center gap-3 border-b-2 border-ink bg-pop px-4 py-2.5">
           <WindowDots />
           {media.label && (
-            <span className="mx-auto -translate-x-6 truncate rounded-md bg-bg/70 px-3 py-0.5 text-[11px] text-fg-3">
+            <span className="mx-auto -translate-x-6 truncate rounded-sm border-2 border-[#111] bg-white px-3 py-0.5 font-mono text-[11px] font-bold text-[#111]">
               {media.label}
             </span>
           )}
@@ -37,10 +37,10 @@ export function ProjectMedia({ media }: { media: Media }) {
 
   return (
     <figure>
-      <Reveal className="overflow-hidden rounded-2xl bg-[#161618] font-mono text-[12.5px] leading-[1.75] text-[#e5e5ea] shadow-[0_0_0_0.5px_rgb(255_255_255/0.08),0_12px_40px_-16px_rgb(0_0_0/0.35)] sm:text-[13px]">
-        <div className="flex items-center gap-3 border-b border-white/[0.06] px-4 py-2.5">
+      <Reveal className="overflow-hidden rounded-lg border-2 border-ink bg-[#161616] font-mono text-[12.5px] leading-[1.75] text-[#f0ece2] shadow-nb sm:text-[13px]">
+        <div className="flex items-center gap-3 border-b-2 border-ink bg-pop-blue px-4 py-2.5">
           <WindowDots />
-          <span className="mx-auto -translate-x-6 text-[11px] text-white/40">{media.title}</span>
+          <span className="mx-auto -translate-x-6 text-[11px] font-bold text-[#111]">{media.title}</span>
         </div>
         <div className="overflow-x-auto px-5 py-4">
           {media.lines.map((line, i) => (

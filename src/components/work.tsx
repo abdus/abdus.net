@@ -1,13 +1,17 @@
 import Link from "next/link";
+import { cn } from "@/lib/utils";
 import { PAST_JOBS, WORK } from "@/data/work";
 
 /*
  * The one idea: show what happens to a conversation, and which part of that is mine.
  * The intro above tells the story; this shows it. A small live diagram of the journey, three moments I'm proud of
- * (soft tiles on desktop, plain rows on phones), and the jobs before as a single sentence.
+ * (coloured tiles), and the jobs before as a single sentence.
  */
 
 const external = { target: "_blank", rel: "noopener noreferrer" } as const;
+
+/** Each moment gets its own pop colour. */
+const TILE = ["bg-pop", "bg-pop-pink", "bg-pop-green"];
 
 function Company({ name, href }: { name: string; href?: string }) {
   return href ? (
@@ -29,7 +33,7 @@ function Icon({ name }: { name: FlowIcon }) {
     viewBox: "0 0 24 24",
     fill: "none",
     stroke: "currentColor",
-    strokeWidth: 1.5,
+    strokeWidth: 2,
     strokeLinecap: "round" as const,
     strokeLinejoin: "round" as const,
     "aria-hidden": true,
@@ -78,17 +82,17 @@ function Flow() {
     <figure aria-label="Neo 1 hears a conversation, your phone relays it, our servers make sense of it, and you search it later. I look after everything from the Bluetooth link onwards.">
       <div className="relative">
         {/* The line, behind the stops, and the dot that travels it. */}
-        <div className="absolute inset-x-[12.5%] top-[22px] h-px bg-line/15" aria-hidden>
-          <span className="work-dot absolute -top-[3px] left-0 size-[7px] rounded-full bg-tint shadow-[0_0_0_4px_rgb(var(--tint)/0.15)]" />
+        <div className="absolute inset-x-[12.5%] top-[21px] h-[3px] bg-ink" aria-hidden>
+          <span className="work-dot absolute -top-[5px] left-0 size-[13px] rounded-sm border-2 border-ink bg-pop" />
         </div>
 
         <ol className="relative grid grid-cols-4">
           {WORK.flow.map((s) => (
             <li key={s.icon} className="flex flex-col items-center text-center">
-              <span className="flex size-11 items-center justify-center rounded-full bg-bg text-fg ring-1 ring-line/15">
+              <span className="flex size-11 items-center justify-center rounded-md border-2 border-ink bg-surface text-fg shadow-nb-sm">
                 <Icon name={s.icon} />
               </span>
-              <span className="mt-3 max-w-[8.5rem] px-1 text-[13px] leading-snug text-fg-2">{s.label}</span>
+              <span className="mt-3 max-w-[8.5rem] px-1 text-[13px] font-medium leading-snug text-fg-2">{s.label}</span>
             </li>
           ))}
         </ol>
@@ -96,9 +100,9 @@ function Flow() {
 
       {/* A bracket under my stretch of the line. */}
       <div className="relative mt-5 h-8" aria-hidden>
-        <div className="absolute left-[calc(37.5%-22px)] right-[calc(12.5%-22px)] top-0 h-2 rounded-b-md border-x border-b border-fg/25" />
-        <p className="absolute left-[calc(37.5%-22px)] right-[calc(12.5%-22px)] top-3.5 text-center text-[13px] font-medium text-fg">
-          {WORK.mine}
+        <div className="absolute left-[calc(37.5%-22px)] right-[calc(12.5%-22px)] top-0 h-2.5 rounded-b-sm border-x-[3px] border-b-[3px] border-ink" />
+        <p className="absolute left-[calc(37.5%-22px)] right-[calc(12.5%-22px)] top-[18px] text-center"><span className="nb-chip bg-pop text-[11px]">
+          {WORK.mine}</span>
         </p>
       </div>
     </figure>
@@ -112,16 +116,19 @@ export function Work() {
     <div className="pt-4">
       <Flow />
 
-      {/* Three moments: soft tiles from 640px, plain rows below it. */}
-      <ul className="mt-10 divide-y divide-line/[0.07] sm:grid sm:grid-cols-3 sm:gap-3 sm:divide-y-0">
-        {moments.map((m) => (
+      {/* Three moments, each on its own coloured tile. */}
+      <ul className="mt-12 grid gap-4 sm:grid-cols-3">
+        {moments.map((m, i) => (
           <li
             key={m.title}
-            className="grid grid-cols-[5.5rem_1fr] items-baseline gap-x-4 py-4 sm:block sm:rounded-[20px] sm:bg-surface sm:p-5"
+            className={cn(
+              "on-pop nb-frame grid grid-cols-[5.5rem_1fr] items-baseline gap-x-4 p-4 sm:block sm:p-5",
+              TILE[i % TILE.length]
+            )}
           >
             <p className="display whitespace-nowrap text-[34px] leading-none tabular-nums sm:mt-0 sm:text-[40px]">
               {m.value}
-              <span className="text-[0.55em] text-fg-3">%</span>
+              <span className="text-[0.55em]">%</span>
             </p>
             <div className="sm:mt-4">
               <p className="text-[15px] font-semibold tracking-[-0.01em] text-fg">{m.title}</p>

@@ -17,7 +17,7 @@ export default function TestimonialsPage() {
         lede="From people I've had the pleasure of building things with."
       />
       <Container>
-        <div>
+        <div className="space-y-7">
           {testimonialData.testimonials.map((t) => (
             <Testimonial key={t.author.name} {...t} />
           ))}

@@ -10,31 +10,22 @@ const config: Config = {
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
+    borderRadius: {
+      none: "0",
+      sm: "3px",
+      DEFAULT: "4px",
+      md: "5px",
+      lg: "6px",
+      xl: "6px",
+      "2xl": "8px",
+      "3xl": "8px",
+      full: "9999px",
+    },
     extend: {
       fontFamily: {
-        sans: [
-          "-apple-system",
-          "BlinkMacSystemFont",
-          '"SF Pro Text"',
-          "var(--font-inter)",
-          "system-ui",
-          "sans-serif",
-        ],
-        display: [
-          "-apple-system",
-          "BlinkMacSystemFont",
-          '"SF Pro Display"',
-          "var(--font-inter)",
-          "system-ui",
-          "sans-serif",
-        ],
-        mono: [
-          '"SF Mono"',
-          "ui-monospace",
-          "var(--font-mono)",
-          "Menlo",
-          "monospace",
-        ],
+        sans: ["var(--font-grotesk)", "system-ui", "sans-serif"],
+        display: ["var(--font-grotesk)", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "Menlo", "monospace"],
       },
       colors: {
         // Site palette
@@ -46,7 +37,15 @@ const config: Config = {
           3: token("fg-3"),
         },
         line: token("line"),
+        ink: token("ink"),
         tint: token("tint"),
+        pop: {
+          DEFAULT: token("pop"),
+          pink: token("pop-pink"),
+          blue: token("pop-blue"),
+          green: token("pop-green"),
+          orange: token("pop-orange"),
+        },
         glass: token("glass"),
 
         // shadcn/ui palette
@@ -87,10 +86,10 @@ const config: Config = {
       letterSpacing: {
         tightest: "-0.035em",
       },
-      borderRadius: {
-        lg: "var(--radius)",
-        md: "calc(var(--radius) - 4px)",
-        sm: "calc(var(--radius) - 6px)",
+      boxShadow: {
+        "nb-sm": "2px 2px 0 0 rgb(var(--ink))",
+        nb: "4px 4px 0 0 rgb(var(--ink))",
+        "nb-lg": "6px 6px 0 0 rgb(var(--ink))",
       },
       keyframes: {
         "eq-bar": {
@@ -117,22 +116,22 @@ const config: Config = {
       typography: () => ({
         site: {
           css: {
-            "--tw-prose-body": "rgb(var(--fg) / 0.86)",
+            "--tw-prose-body": "rgb(var(--fg) / 0.9)",
             "--tw-prose-headings": "rgb(var(--fg))",
             "--tw-prose-lead": "rgb(var(--fg-2))",
-            "--tw-prose-links": "rgb(var(--tint))",
+            "--tw-prose-links": "rgb(var(--fg))",
             "--tw-prose-bold": "rgb(var(--fg))",
-            "--tw-prose-counters": "rgb(var(--fg-3))",
-            "--tw-prose-bullets": "rgb(var(--fg-3))",
-            "--tw-prose-hr": "rgb(var(--line) / 0.1)",
+            "--tw-prose-counters": "rgb(var(--fg))",
+            "--tw-prose-bullets": "rgb(var(--fg))",
+            "--tw-prose-hr": "rgb(var(--ink))",
             "--tw-prose-quotes": "rgb(var(--fg))",
-            "--tw-prose-quote-borders": "rgb(var(--line) / 0.15)",
+            "--tw-prose-quote-borders": "rgb(var(--ink))",
             "--tw-prose-captions": "rgb(var(--fg-3))",
             "--tw-prose-code": "rgb(var(--fg))",
-            "--tw-prose-pre-code": "#e5e5ea",
-            "--tw-prose-pre-bg": "#1d1d1f",
-            "--tw-prose-th-borders": "rgb(var(--line) / 0.15)",
-            "--tw-prose-td-borders": "rgb(var(--line) / 0.08)",
+            "--tw-prose-pre-code": "#f0ece2",
+            "--tw-prose-pre-bg": "#161616",
+            "--tw-prose-th-borders": "rgb(var(--ink))",
+            "--tw-prose-td-borders": "rgb(var(--ink) / 0.4)",
           },
         },
       }),

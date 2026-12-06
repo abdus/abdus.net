@@ -11,15 +11,14 @@ const links = [
 
 export function Footer() {
   return (
-    <footer className="mt-32 pb-16 text-center">
+    <footer className="mt-32 border-t-2 border-ink bg-surface pb-14 pt-12 text-center">
       <div className="mx-auto max-w-[42rem] px-6">
-        <div className="mx-auto mb-12 h-px w-10 bg-line/15" aria-hidden />
-        <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-[13px] text-fg-2">
+        <ul className="flex flex-wrap justify-center gap-2.5 text-[13px] font-bold">
           {links.map(({ href, label }) => (
             <li key={label}>
               <Link
                 href={href}
-                className="transition-colors hover:text-fg"
+                className="nb-press inline-flex min-h-10 items-center rounded-md border-2 border-ink bg-bg px-3 text-fg shadow-nb-sm hover:bg-pop hover:text-[#111]"
                 {...(href.startsWith("http")
                   ? { target: "_blank", rel: "noopener noreferrer" }
                   : {})}
@@ -29,7 +28,7 @@ export function Footer() {
             </li>
           ))}
         </ul>
-        <p className="mt-5 text-[12px] text-fg-3">
+        <p className="mt-8 font-mono text-[12px] uppercase tracking-[0.08em] text-fg-3">
           © {new Date().getFullYear()} {SITE.name}
         </p>
       </div>

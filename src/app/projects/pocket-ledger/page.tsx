@@ -66,20 +66,20 @@ export default function PocketLedgerPage() {
       />
       <Container className="space-y-20 text-[17px] leading-[1.7] text-fg-2">
         <section aria-label="Results and links">
-          <dl className="grid grid-cols-3 gap-4 sm:gap-8">
+          <dl className="grid grid-cols-3 gap-2.5 sm:gap-3">
             {STATS.map((s) => (
-              <div key={s.value}>
+              <div key={s.value} className="nb-box p-3 sm:p-4">
                 <dt className="sr-only">{s.label}</dt>
                 <dd className="display whitespace-nowrap text-[26px] leading-none tabular-nums sm:text-[40px]">{s.value}</dd>
-                <dd className="mt-2 text-[13px] leading-snug text-fg-3">{s.label}</dd>
+                <dd className="mt-2 text-[12px] font-medium leading-snug text-fg-2 sm:text-[13px]">{s.label}</dd>
               </div>
             ))}
           </dl>
-          <p className="mt-8 flex flex-wrap gap-x-6 text-[15px]">
-            <a href={project.site} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 text-tint hover:underline hover:underline-offset-4">
+          <p className="mt-8 flex flex-wrap gap-3 text-[15px]">
+            <a href={project.site} target="_blank" rel="noopener noreferrer" className="nb-btn min-h-11 text-[14px]">
               Try the playground <ArrowUpRight className="size-3.5" />
             </a>
-            <Link href={POST} className="inline-flex min-h-11 items-center text-tint hover:underline hover:underline-offset-4">
+            <Link href={POST} className="nb-btn min-h-11 bg-pop-blue text-[14px]">
               How I built it →
             </Link>
           </p>
@@ -96,11 +96,11 @@ export default function PocketLedgerPage() {
             I labelled 15,017 of my own SMS, split them by date and tested each attempt on messages
             from 2026. A message counts only if all six fields are right.
           </p>
-          <ul className="mt-6">
+          <ul className="focus-list mt-6">
             {ATTEMPTS.map((a) => (
-              <li key={a.name} className="flex items-baseline justify-between gap-6 border-b border-line/[0.07] py-4">
+              <li key={a.name} className="flex items-baseline justify-between gap-6 px-4 py-4 sm:px-5">
                 <span>
-                  <span className="block text-fg">{a.name}</span>
+                  <span className="block font-bold text-fg">{a.name}</span>
                   <span className="block text-[15px] leading-relaxed text-fg-3">{a.note}</span>
                 </span>
                 <span className="display text-[24px] tabular-nums">{a.score}</span>
@@ -134,7 +134,7 @@ export default function PocketLedgerPage() {
               width={3200}
               height={1821}
               loading="lazy"
-              className="mt-8 h-auto w-full rounded-2xl ring-1 ring-line/10"
+              className="mt-8 h-auto w-full rounded-2xl border-2 border-ink shadow-nb"
             />
           </picture>
         </section>

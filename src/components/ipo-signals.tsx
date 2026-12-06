@@ -165,9 +165,9 @@ export default function IpoSignals() {
   const [from, to] = tone(top.score!.signal);
 
   return (
-    <section className="py-12 sm:py-14 animate-in fade-in duration-500">
-      <p className="text-[13px] font-medium text-tint">Watching</p>
-      <h2 className="display mt-2 text-balance text-[26px] leading-[1.2] sm:text-[30px]">
+    <section className="nb-box p-5 animate-in fade-in duration-500 sm:p-8">
+      <p className="eyebrow">Watching</p>
+      <h2 className="display mt-4 text-balance text-[26px] leading-[1.2] sm:text-[30px]">
         Today&apos;s strongest IPO signal
       </h2>
 
@@ -175,7 +175,7 @@ export default function IpoSignals() {
         href={ipoHref(top.slug)}
         target="_blank"
         rel="noopener noreferrer"
-        className="group relative mt-6 block overflow-hidden rounded-2xl p-5 ring-1 ring-line/10 transition-colors hover:bg-fg/[0.02] sm:p-6"
+        className="nb-box nb-press group relative mt-6 block overflow-hidden p-5 sm:p-6"
       >
         {/* A faint wash of the signal colour in the corner. */}
         <span
@@ -186,7 +186,7 @@ export default function IpoSignals() {
 
         <div className="relative flex items-center justify-between gap-5">
           <div className="min-w-0">
-            <p className="truncate text-[20px] text-fg transition-colors group-hover:text-tint sm:text-[22px]">
+            <p className="truncate text-[20px] font-bold text-fg transition-colors group-hover:underline decoration-pop decoration-[3px] underline-offset-4 sm:text-[22px]">
               {top.name}
             </p>
             <p className="mt-1 text-[14px] leading-snug text-fg-3">
@@ -223,14 +223,14 @@ export default function IpoSignals() {
       {rest.length > 0 && (
         <ul className="mt-2">
           {rest.map((i) => (
-            <li key={i.slug} className="border-b border-line/[0.07] last:border-0">
+            <li key={i.slug} className="border-b-2 border-ink last:border-0">
               <a
                 href={ipoHref(i.slug)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group flex items-center gap-3 px-1 py-3"
               >
-                <span className="min-w-0 flex-1 truncate text-[15px] text-fg-2 transition-colors group-hover:text-tint">
+                <span className="min-w-0 flex-1 truncate text-[15px] text-fg-2 transition-colors group-hover:underline decoration-pop decoration-[3px] underline-offset-4">
                   {i.name}
                 </span>
                 <span className="hidden h-1 w-24 overflow-hidden rounded-full bg-fg/[0.07] sm:block" aria-hidden>
@@ -253,7 +253,7 @@ export default function IpoSignals() {
 
       <p className="mt-5 text-[13px] leading-relaxed text-fg-3">
         Live from{" "}
-        <a href={`${BASE}/`} target="_blank" rel="noopener noreferrer" className="text-fg-2 hover:text-tint">
+        <a href={`${BASE}/`} target="_blank" rel="noopener noreferrer" className="link">
           IPO Analyser ↗
         </a>
         {state.updated && <>, updated {ago(state.updated)}</>}. A score out of 100 from grey-market premiums, demand

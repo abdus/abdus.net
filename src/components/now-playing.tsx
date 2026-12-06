@@ -19,7 +19,7 @@ function Bars() {
       {[0, 0.2, 0.4].map((delay) => (
         <span
           key={delay}
-          className="h-full w-[2px] origin-bottom animate-eq-bar rounded-full bg-tint"
+          className="h-full w-[3px] origin-bottom animate-eq-bar bg-fg"
           style={{ animationDelay: `${delay}s` }}
         />
       ))}
@@ -87,7 +87,7 @@ export default function NowPlaying({
             href={data.songUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="pointer-events-auto relative z-10 text-fg underline decoration-line/20 underline-offset-[3px] transition-colors hover:text-tint hover:decoration-tint/40"
+            className="pointer-events-auto relative z-10 font-bold text-fg underline decoration-pop-pink decoration-[3px] underline-offset-[3px] hover:bg-pop-pink hover:text-[#111]"
           >
             {data.title}
           </a>
@@ -103,8 +103,8 @@ export default function NowPlaying({
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
-        "group inline-flex max-w-full items-center gap-3 rounded-full",
-        "py-1.5 pl-1.5 pr-4 text-[13px] ring-1 ring-line/10 transition-colors hover:bg-fg/[0.04]",
+        "nb-press group inline-flex max-w-full items-center gap-3 rounded-md border-2 border-ink bg-surface shadow-nb-sm",
+        "py-1.5 pl-1.5 pr-4 text-[13px] font-medium",
         className
       )}
     >
@@ -115,10 +115,10 @@ export default function NowPlaying({
           alt=""
           width={28}
           height={28}
-          className="size-7 shrink-0 rounded-full object-cover"
+          className="size-7 shrink-0 rounded-sm border-2 border-ink object-cover"
         />
       ) : (
-        <span className="size-7 shrink-0 rounded-full bg-fg/[0.08]" aria-hidden />
+        <span className="size-7 shrink-0 rounded-sm border-2 border-ink bg-pop-pink" aria-hidden />
       )}
       <Bars />
       <span className="min-w-0 truncate text-fg-2">

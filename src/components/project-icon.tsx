@@ -25,7 +25,7 @@ const marks: Record<string, { Icon: LucideIcon; bg: string }> = {
 
 export function ProjectIcon({ project }: { project: Project }) {
   const shape =
-    "size-12 shrink-0 rounded-[13px] transition-transform duration-300 ease-out group-hover/item:-rotate-3 motion-reduce:transform-none sm:size-14 sm:rounded-[15px]";
+    "size-12 shrink-0 rounded-lg border-2 border-ink shadow-nb-sm transition-transform duration-200 ease-out group-hover/item:-rotate-6 motion-reduce:transform-none sm:size-14";
   if (project.icon) {
     // eslint-disable-next-line @next/next/no-img-element
     return <img src={project.icon} alt="" width={56} height={56} className={shape} />;
@@ -38,9 +38,9 @@ export function ProjectIcon({ project }: { project: Project }) {
       style={{ background: mark?.bg ?? "#55555a" }}
     >
       {mark ? (
-        <mark.Icon className="size-6 sm:size-7" strokeWidth={1.6} />
+        <mark.Icon className="size-6 sm:size-7" strokeWidth={2.2} />
       ) : (
-        <span className="text-[22px]">{project.title[0]}</span>
+        <span className="text-[22px] font-bold">{project.title[0]}</span>
       )}
     </span>
   );

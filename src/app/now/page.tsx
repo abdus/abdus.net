@@ -57,11 +57,11 @@ export default function NowPage() {
       />
 
       <Container>
-        <div className="divide-y divide-line/[0.07] border-t border-line/[0.07]">
+        <div className="space-y-8">
           {NOW.items.map((item, i) => (
-            <Reveal as="section" key={item.label} className="py-12 sm:py-14" delay={i === 0 ? 0 : 60}>
-              <p className="text-[13px] font-medium text-tint">{item.label}</p>
-              <h2 className="display mt-2 text-balance text-[26px] leading-[1.2] sm:text-[30px]">
+            <Reveal as="section" key={item.label} className="nb-box p-5 sm:p-8" delay={i === 0 ? 0 : 60}>
+              <p className="eyebrow">{item.label}</p>
+              <h2 className="display mt-4 text-balance text-[26px] leading-[1.2] sm:text-[30px]">
                 {item.title}
               </h2>
               <p className="mt-4 text-[17px] leading-[1.7] text-fg-2">{item.body}</p>
@@ -94,7 +94,7 @@ export default function NowPage() {
                     src={item.photos[0].src}
                     alt={item.photos[0].alt}
                     loading="lazy"
-                    className="aspect-[16/10] w-full rounded-2xl object-cover ring-1 ring-line/10"
+                    className="aspect-[16/10] w-full rounded-2xl object-cover border-2 border-ink shadow-nb"
                   />
                   <div className="grid grid-flow-dense grid-cols-3 auto-rows-[120px] gap-2 sm:auto-rows-[190px] sm:gap-3">
                     {item.photos.slice(1).map((ph) => (
@@ -105,7 +105,7 @@ export default function NowPage() {
                         alt={ph.alt}
                         loading="lazy"
                         className={cn(
-                          "h-full w-full rounded-2xl object-cover ring-1 ring-line/10",
+                          "h-full w-full rounded-2xl object-cover border-2 border-ink shadow-nb",
                           ph.shape === "tall" && "row-span-2",
                           ph.shape === "wide" && "col-span-2"
                         )}
@@ -121,7 +121,7 @@ export default function NowPage() {
                   {...(item.link.href.startsWith("http")
                     ? { target: "_blank", rel: "noopener noreferrer" }
                     : {})}
-                  className="mt-6 inline-flex items-center gap-1 text-[15px] text-tint hover:underline hover:underline-offset-4"
+                  className="nb-btn mt-6 py-1.5 text-[14px]"
                 >
                   {item.link.label}
                   <ArrowUpRight className="size-3.5" />
@@ -131,8 +131,8 @@ export default function NowPage() {
           ))}
 
           {shipped.length > 0 && (
-            <section className="py-12 sm:py-14">
-              <p className="text-[13px] font-medium text-tint">Lately shipped</p>
+            <section className="nb-box p-5 sm:p-8">
+              <p className="eyebrow">Lately shipped</p>
               <ul className="mt-5">
                 {shipped.map((s) => {
                   const body = (
@@ -141,13 +141,13 @@ export default function NowPage() {
                         {shortDate(s.date)}
                       </span>
                       <span className="min-w-0">
-                        <span className="text-[17px] text-fg transition-colors group-hover:text-tint">{s.title}</span>
+                        <span className="text-[17px] text-fg transition-colors group-hover:underline decoration-pop decoration-[3px] underline-offset-4">{s.title}</span>
                         <span className="mt-0.5 block text-[15px] leading-relaxed text-fg-2">{s.note}</span>
                       </span>
                     </>
                   );
                   return (
-                    <li key={s.title + s.date} className="border-b border-line/[0.07] last:border-0">
+                    <li key={s.title + s.date} className="border-b-2 border-ink last:border-0">
                       {s.href ? (
                         <Link
                           href={s.href}
@@ -170,8 +170,8 @@ export default function NowPage() {
           <IpoSignals />
 
           {/* Live from Spotify. */}
-          <section className="py-12 sm:py-14">
-            <p className="text-[13px] font-medium text-tint">Listening</p>
+          <section className="on-pop nb-frame bg-pop-green p-5 sm:p-8">
+            <p className="eyebrow bg-surface">Listening</p>
             <div className="mt-4">
               <NowPlaying
                 fallback={

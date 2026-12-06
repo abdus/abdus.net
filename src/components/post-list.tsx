@@ -30,7 +30,7 @@ export function PostList({ posts, groupByYear = false }: Props) {
     <div className="space-y-16">
       {[...years.entries()].map(([year, items]) => (
         <section key={year} aria-label={String(year)}>
-          <h2 className="mb-2 text-[17px] font-medium tabular-nums text-fg-3">{year}</h2>
+          <h2 className="display mb-4 text-[28px] leading-none tabular-nums">{year}</h2>
           <ul className="focus-list">
             {items.map((post) => (
               <PostRow key={`${post.archetype}-${post.slug}`} post={post} dateFormat="MMM d" />
@@ -47,18 +47,18 @@ function PostRow({ post, dateFormat = "MMM yyyy" }: { post: Post; dateFormat?: s
     <li>
       <Link
         href={hrefFor(post)}
-        className="flex items-baseline gap-6 border-b border-line/[0.07] py-5"
+        className="flex items-baseline gap-6 px-4 py-4 sm:px-5"
       >
-        <span className="min-w-0 flex-1 text-[18px] leading-snug tracking-[-0.01em] text-fg sm:text-[19px]">
+        <span className="min-w-0 flex-1 text-[17px] font-bold leading-snug tracking-[-0.015em] text-fg sm:text-[18px]">
           {post.title}
           {post.archetype === "note" && (
-            <span className="ml-2 text-[14px] text-fg-3">· note</span>
+            <span className="nb-chip ml-2 bg-pop-blue align-[2px] text-[10px]">note</span>
           )}
         </span>
         <DateFormatter
           dateString={post.date}
           format={dateFormat}
-          className="shrink-0 text-[13px] tabular-nums text-fg-3"
+          className="shrink-0 font-mono text-[12px] tabular-nums text-fg-3"
         />
       </Link>
     </li>

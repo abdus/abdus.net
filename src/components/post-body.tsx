@@ -11,16 +11,17 @@ export function PostBody({ content }: Props) {
         className={cn(
           "post-body prose prose-site max-w-none",
           "text-[18px] leading-[1.8] tracking-[-0.003em]",
-          "prose-headings:font-display prose-headings:font-light prose-headings:tracking-[-0.02em]",
-          "prose-h2:mt-20 prose-h2:text-[32px] prose-h3:mt-14 prose-h3:text-[24px] prose-h4:text-[19px] prose-h4:font-normal",
+          "prose-headings:font-display prose-headings:font-bold prose-headings:tracking-[-0.03em]",
+          "prose-h2:mt-20 prose-h2:text-[32px] prose-h3:mt-14 prose-h3:text-[24px] prose-h4:text-[19px]",
           "prose-p:my-6",
-          "prose-a:font-normal prose-a:no-underline hover:prose-a:underline prose-a:underline-offset-4",
-          "prose-strong:font-semibold",
-          "prose-code:rounded-md prose-code:bg-fg/[0.06] prose-code:px-1.5 prose-code:py-0.5 prose-code:text-[0.88em] prose-code:font-normal",
+          "prose-a:font-semibold prose-a:underline prose-a:decoration-pop prose-a:decoration-[3px] prose-a:underline-offset-4 hover:prose-a:bg-pop hover:prose-a:text-[#111]",
+          "prose-strong:font-bold",
+          "prose-code:rounded-sm prose-code:border-2 prose-code:border-ink prose-code:bg-pop/30 prose-code:px-1 prose-code:py-px prose-code:text-[0.85em] prose-code:font-medium",
           "prose-pre:my-8",
-          "prose-img:rounded-2xl prose-img:mx-auto",
-          "prose-blockquote:border-l prose-blockquote:pl-6 prose-blockquote:font-light prose-blockquote:not-italic prose-blockquote:text-[21px] prose-blockquote:text-fg-2",
-          "prose-li:my-2 prose-hr:my-16"
+          "prose-img:rounded-lg prose-img:mx-auto prose-img:border-2 prose-img:border-ink prose-img:shadow-nb",
+          "prose-blockquote:rounded-lg prose-blockquote:border-2 prose-blockquote:border-l-[6px] prose-blockquote:bg-surface prose-blockquote:px-6 prose-blockquote:py-1 prose-blockquote:font-medium prose-blockquote:not-italic prose-blockquote:text-[19px] prose-blockquote:text-fg prose-blockquote:shadow-nb",
+          "prose-li:my-2 prose-hr:my-16 prose-hr:border-t-2 prose-li:marker:font-bold",
+          "prose-th:font-bold prose-thead:border-b-2"
         )}
         dangerouslySetInnerHTML={{ __html: content }}
       />
